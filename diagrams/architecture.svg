@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-label="Kubernetes Monitoring Lab Architecture">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #64748b; }
+      .group-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; }
+      .node-title { font-size: 13.5px; font-weight: 700; }
+      .node-sub { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .node-meta { font-size: 10.5px; font-weight: 600; }
+      .edge-label { font-size: 10.5px; font-weight: 600; fill: #475569; }
+      .dark-title { font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .dark-sub { font-size: 11px; font-weight: 400; fill: #cbd5e1; }
+    </style>
+
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ca8a04"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="1" y="1" width="958" height="528" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="font title">Kubernetes Monitoring Lab — Architecture</text>
+  <text x="28" y="55" class="font subtitle">GitHub Codespaces · K3d v5.9.0 · Single K3s Node (v1.34.1+k3s1) · Prometheus v3.16.0 · Grafana</text>
+  <line x1="28" y1="68" x2="932" y2="68" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Outer Cluster Container -->
+  <rect x="236" y="84" width="696" height="346" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="254" y="106" class="font group-label" fill="#475569">GITHUB CODESPACES  ·  K3D CLUSTER (sre-lab)  ·  k3d-sre-lab-server-0</text>
+
+  <!-- Namespace: demo -->
+  <rect x="498" y="120" width="414" height="96" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.25"/>
+  <text x="514" y="139" class="font group-label" fill="#047857">NAMESPACE: demo</text>
+
+  <!-- Namespace: monitoring -->
+  <rect x="254" y="250" width="658" height="162" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.25"/>
+  <text x="270" y="270" class="font group-label" fill="#c2410c">NAMESPACE: monitoring</text>
+
+  <!-- External Actor: Developer Terminal -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="132" width="164" height="76" rx="12" fill="#0f172a"/>
+    <circle cx="46" cy="156" r="4.5" fill="#38bdf8"/>
+    <text x="58" y="160" class="font dark-title">Developer CLI</text>
+    <text x="42" y="180" class="font dark-sub">kubectl apply / scale</text>
+    <text x="42" y="196" class="font dark-sub">Codespaces terminal</text>
+  </g>
+
+  <!-- Kubernetes API Card -->
+  <g filter="url(#shadow)">
+    <rect x="254" y="132" width="188" height="76" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="254" y="132" width="6" height="76" rx="3" fill="#2563eb"/>
+    <text x="274" y="156" class="font node-title" fill="#1e3a8a">Kubernetes API</text>
+    <text x="274" y="175" class="font node-sub">K3s control plane</text>
+    <text x="274" y="194" class="font node-meta" fill="#2563eb">Cluster state &amp; rollout</text>
+  </g>
+
+  <!-- NGINX Deployment Card -->
+  <g filter="url(#shadow)">
+    <rect x="514" y="149" width="172" height="54" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.4"/>
+    <text x="528" y="172" class="font node-title" fill="#065f46">NGINX Deployment</text>
+    <text x="528" y="190" class="font node-sub">nginx:alpine · desired: 5</text>
+  </g>
+
+  <!-- 5x NGINX Pods Card -->
+  <g filter="url(#shadow)">
+    <rect x="728" y="149" width="168" height="54" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.4"/>
+    <text x="742" y="172" class="font node-title" fill="#065f46">5× NGINX Pods</text>
+    <text x="742" y="190" class="font node-sub">Running · 0 restarts</text>
+  </g>
+
+  <!-- kube-state-metrics Card -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="282" width="184" height="52" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <rect x="270" y="282" width="5" height="52" rx="2.5" fill="#7c3aed"/>
+    <text x="286" y="304" class="font node-title" fill="#4c1d95">kube-state-metrics</text>
+    <text x="286" y="321" class="font node-sub">Deployment &amp; pod states</text>
+  </g>
+
+  <!-- Node Exporter Card -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="346" width="184" height="52" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <rect x="270" y="346" width="5" height="52" rx="2.5" fill="#7c3aed"/>
+    <text x="286" y="368" class="font node-title" fill="#4c1d95">Node Exporter</text>
+    <text x="286" y="385" class="font node-sub">K3s node CPU, RAM &amp; disk</text>
+  </g>
+
+  <!-- Prometheus Card -->
+  <g filter="url(#shadow)">
+    <rect x="526" y="300" width="166" height="80" rx="10" fill="#ffffff" stroke="#f97316" stroke-width="1.5"/>
+    <rect x="526" y="300" width="6" height="80" rx="3" fill="#ea580c"/>
+    <text x="544" y="324" class="font node-title" fill="#9a3412">Prometheus</text>
+    <text x="544" y="342" class="font node-sub">v3.16.0 · Time-series DB</text>
+    <text x="544" y="362" class="font node-meta" fill="#ea580c">ClusterIP :80</text>
+  </g>
+
+  <!-- Grafana Card -->
+  <g filter="url(#shadow)">
+    <rect x="744" y="300" width="152" height="80" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.5"/>
+    <rect x="744" y="300" width="6" height="80" rx="3" fill="#ca8a04"/>
+    <text x="762" y="324" class="font node-title" fill="#854d0e">Grafana</text>
+    <text x="762" y="342" class="font node-sub">Explore &amp; graphs</text>
+    <text x="762" y="362" class="font node-meta" fill="#ca8a04">ClusterIP :80</text>
+  </g>
+
+  <!-- External Actor: Web Browser -->
+  <g filter="url(#shadow)">
+    <rect x="720" y="454" width="200" height="58" rx="12" fill="#0f172a"/>
+    <circle cx="738" cy="476" r="4.5" fill="#fbbf24"/>
+    <text x="750" y="480" class="font dark-title">Web Browser</text>
+    <text x="734" y="499" class="font dark-sub">Grafana UI · private port 3000</text>
+  </g>
+
+  <!-- Arrows -->
+  <!-- 1. CLI -> Kubernetes API -->
+  <line x1="192" y1="170" x2="251" y2="170" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- 2. Kubernetes API -> NGINX Deployment -->
+  <line x1="442" y1="176" x2="511" y2="176" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="470" y="167" text-anchor="middle" class="font edge-label">manages</text>
+
+  <!-- 3. NGINX Deployment -> 5x NGINX Pods -->
+  <line x1="686" y1="176" x2="725" y2="176" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- 4. Kubernetes API -> kube-state-metrics -->
+  <line x1="426" y1="208" x2="426" y2="279" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-purple)"/>
+  <rect x="436" y="220" width="96" height="18" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="484" y="233" text-anchor="middle" class="font edge-label" fill="#6d28d9">watches states</text>
+
+  <!-- 5. kube-state-metrics -> Prometheus -->
+  <path d="M 454 308 C 488 308, 492 328, 523 328" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+
+  <!-- 6. Node Exporter -> Prometheus -->
+  <path d="M 454 372 C 488 372, 492 352, 523 352" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <rect x="462" y="331" width="56" height="18" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="490" y="344" text-anchor="middle" class="font edge-label" fill="#c2410c">scrapes</text>
+
+  <!-- 7. Grafana -> Prometheus (PromQL) -->
+  <line x1="744" y1="340" x2="695" y2="340" stroke="#ca8a04" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="719" y="331" text-anchor="middle" class="font edge-label" fill="#a16207">PromQL</text>
+
+  <!-- 8. Browser -> Grafana (port-forward) -->
+  <line x1="820" y1="454" x2="820" y2="383" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="828" y="422" width="94" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="875" y="436" text-anchor="middle" class="font edge-label">3000 → 80</text>
+
+  <!-- Compact Legend (bottom-left) -->
+  <text x="28" y="476" class="font node-meta" fill="#475569">How metrics flow:</text>
+  <text x="28" y="494" class="font node-sub">Prometheus pulls /metrics from both exporters.</text>
+  <text x="28" y="510" class="font node-sub">Grafana queries Prometheus via PromQL over ClusterIP :80.</text>
+</svg>

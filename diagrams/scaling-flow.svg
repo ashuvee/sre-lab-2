@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="960" height="356" role="img" aria-label="Replica Scaling and Observability Flow">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #64748b; }
+      .step-num { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .comp { font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .card-body { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .chip-text { font-size: 10.5px; font-weight: 600; }
+      .footer-label { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .footer-code { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .footer-val { font-size: 11px; font-weight: 700; fill: #059669; }
+    </style>
+
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="step-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="958" height="354" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="font title">Replica Scaling Flow (1 → 5 Replicas)</text>
+  <text x="28" y="55" class="font subtitle">End-to-end path from scaling the NGINX deployment to verifying the step change in Grafana</text>
+  <line x1="28" y1="68" x2="932" y2="68" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Step 01: kubectl -->
+  <g filter="url(#card-shadow)">
+    <rect x="28" y="92" width="160" height="172" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+    <path d="M 40 92 L 176 92 Q 188 92 188 104 L 188 98 L 28 98 L 28 104 Q 28 92 40 92 Z" fill="#0f172a"/>
+    <rect x="42" y="110" width="26" height="20" rx="6" fill="#0f172a"/>
+    <text x="55" y="124" text-anchor="middle" class="font step-num">01</text>
+    <text x="76" y="124" class="font comp" fill="#334155">kubectl</text>
+
+    <text x="42" y="156" class="font card-title">Scale Deployment</text>
+    <text x="42" y="177" class="font card-body">Updates NGINX spec</text>
+    <text x="42" y="194" class="font card-body">from 1 to 5 replicas</text>
+    <text x="42" y="211" class="font card-body">in the demo namespace.</text>
+
+    <rect x="42" y="228" width="132" height="24" rx="6" fill="#f1f5f9"/>
+    <text x="108" y="244" text-anchor="middle" class="mono chip-text" fill="#0f172a">--replicas=5</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="190" y1="178" x2="211" y2="178" stroke="#94a3b8" stroke-width="2" marker-end="url(#step-arrow)"/>
+
+  <!-- Step 02: Kubernetes -->
+  <g filter="url(#card-shadow)">
+    <rect x="214" y="92" width="160" height="172" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <path d="M 226 92 L 362 92 Q 374 92 374 104 L 374 98 L 214 98 L 214 104 Q 214 92 226 92 Z" fill="#2563eb"/>
+    <rect x="228" y="110" width="26" height="20" rx="6" fill="#2563eb"/>
+    <text x="241" y="124" text-anchor="middle" class="font step-num">02</text>
+    <text x="262" y="124" class="font comp" fill="#1d4ed8">Kubernetes</text>
+
+    <text x="228" y="156" class="font card-title">Create 4 Pods</text>
+    <text x="228" y="177" class="font card-body">Deployment controller</text>
+    <text x="228" y="194" class="font card-body">schedules 4 new pods</text>
+    <text x="228" y="211" class="font card-body">until all 5 are Ready.</text>
+
+    <rect x="228" y="228" width="132" height="24" rx="6" fill="#eff6ff"/>
+    <text x="294" y="244" text-anchor="middle" class="font chip-text" fill="#1d4ed8">5/5 Running · 0 restarts</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="376" y1="178" x2="397" y2="178" stroke="#94a3b8" stroke-width="2" marker-end="url(#step-arrow)"/>
+
+  <!-- Step 03: kube-state-metrics -->
+  <g filter="url(#card-shadow)">
+    <rect x="400" y="92" width="160" height="172" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+    <path d="M 412 92 L 548 92 Q 560 92 560 104 L 560 98 L 400 98 L 400 104 Q 400 92 412 92 Z" fill="#7c3aed"/>
+    <rect x="414" y="110" width="26" height="20" rx="6" fill="#7c3aed"/>
+    <text x="427" y="124" text-anchor="middle" class="font step-num">03</text>
+    <text x="446" y="124" class="font comp" font-size="9.8" fill="#6d28d9">kube-state-metrics</text>
+
+    <text x="414" y="156" class="font card-title">Expose Metrics</text>
+    <text x="414" y="177" class="font card-body">Watches Kubernetes API</text>
+    <text x="414" y="194" class="font card-body">and exports updated</text>
+    <text x="414" y="211" class="font card-body">replica state gauges.</text>
+
+    <rect x="414" y="228" width="132" height="24" rx="6" fill="#f5f3ff"/>
+    <text x="480" y="244" text-anchor="middle" class="font chip-text" fill="#6d28d9">desired &amp; avail = 5</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="562" y1="178" x2="583" y2="178" stroke="#94a3b8" stroke-width="2" marker-end="url(#step-arrow)"/>
+
+  <!-- Step 04: Prometheus -->
+  <g filter="url(#card-shadow)">
+    <rect x="586" y="92" width="160" height="172" rx="12" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+    <path d="M 598 92 L 734 92 Q 746 92 746 104 L 746 98 L 586 98 L 586 104 Q 586 92 598 92 Z" fill="#ea580c"/>
+    <rect x="600" y="110" width="26" height="20" rx="6" fill="#ea580c"/>
+    <text x="613" y="124" text-anchor="middle" class="font step-num">04</text>
+    <text x="634" y="124" class="font comp" fill="#c2410c">Prometheus</text>
+
+    <text x="600" y="156" class="font card-title">Scrape &amp; Store</text>
+    <text x="600" y="177" class="font card-body">Pulls /metrics endpoint</text>
+    <text x="600" y="194" class="font card-body">on schedule and writes</text>
+    <text x="600" y="211" class="font card-body">samples to the TSDB.</text>
+
+    <rect x="600" y="228" width="132" height="24" rx="6" fill="#fff7ed"/>
+    <text x="666" y="244" text-anchor="middle" class="font chip-text" fill="#c2410c">Time series saved</text>
+  </g>
+
+  <!-- Arrow 4->5 -->
+  <line x1="748" y1="178" x2="769" y2="178" stroke="#94a3b8" stroke-width="2" marker-end="url(#step-arrow)"/>
+
+  <!-- Step 05: Grafana -->
+  <g filter="url(#card-shadow)">
+    <rect x="772" y="92" width="160" height="172" rx="12" fill="#ffffff" stroke="#fde047" stroke-width="1.4"/>
+    <path d="M 784 92 L 920 92 Q 932 92 932 104 L 932 98 L 772 98 L 772 104 Q 772 92 784 92 Z" fill="#ca8a04"/>
+    <rect x="786" y="110" width="26" height="20" rx="6" fill="#ca8a04"/>
+    <text x="799" y="124" text-anchor="middle" class="font step-num">05</text>
+    <text x="820" y="124" class="font comp" fill="#a16207">Grafana</text>
+
+    <text x="786" y="156" class="font card-title">Query &amp; Plot</text>
+    <text x="786" y="177" class="font card-body">Runs PromQL in Explore</text>
+    <text x="786" y="194" class="font card-body">and renders the step</text>
+    <text x="786" y="211" class="font card-body">jump in the browser.</text>
+
+    <rect x="786" y="228" width="132" height="24" rx="6" fill="#fefce8"/>
+    <text x="852" y="244" text-anchor="middle" class="font chip-text" fill="#a16207">Graph: 1 → 5</text>
+  </g>
+
+  <!-- Bottom Verified Metrics Strip -->
+  <rect x="28" y="286" width="904" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="46" y="313" class="font footer-label">Verified PromQL metrics:</text>
+
+  <rect x="206" y="296" width="276" height="24" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="218" y="312" class="mono footer-code">kube_deployment_spec_replicas</text>
+  <text x="442" y="312" class="font footer-val">1 → 5</text>
+
+  <rect x="498" y="296" width="414" height="24" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="510" y="312" class="mono footer-code">kube_deployment_status_replicas_available</text>
+  <text x="868" y="312" class="font footer-val">1 → 5</text>
+</svg>

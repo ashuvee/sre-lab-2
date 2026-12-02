@@ -1,0 +1,15 @@
+server:
+  persistentVolume:
+    enabled: false
+
+kube-state-metrics:
+  enabled: true
+
+prometheus-node-exporter:
+  enabled: true
+
+alertmanager:
+  enabled: false
+
+prometheus-pushgateway:
+  enabled: false
